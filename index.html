@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="МЯСОДЕЛЪ — Свежее мясо от проверенных фермеров с доставкой">
+    <title>МЯСОДЕЛЪ — Мясной магазин</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overscroll-behavior: none;
+        }
+
+        :root {
+            --primary: #8B0000;
+            --accent: #D4A574;
+            --bg: #FAF7F2;
+            --text: #2C2C2C;
+            --white: #FFFFFF;
+            --light-text: #555555;
+            --border: #E8E0D8;
+            --success: #2D7A3E;
+            --overlay: rgba(0, 0, 0, 0.5);
+            --font-display: Georgia, serif;
+            --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 clamp(1rem, 4vw, 2rem);
+            padding-top: max(1rem, env(safe-area-inset-top));
+            padding-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 70px;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .header-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .header-nav a:hover, .header-nav a:focus-visible {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            outline: none;
+        }
+
+        .header-contact {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .header-phone {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .header-phone:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        .btn-callback {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-callback:hover, .btn-callback:focus-visible {
+            background: #6B0000;
+            outline: none;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+            padding: 0.5rem;
+            transition: transform 0.2s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            width: 24px;
+            height: 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+        }
+
+        .burger-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text);
+            padding: 0.5rem;
+            margin-left: auto;
+        }
+
+        @media (max-width: 767px) {
+            .header-nav, .header-phone, .btn-callback {
+                display: none;
+            }
+
+            .burger-menu {
+                display: block;
+            }
+
+            .header-contact {
+                margin-left: auto;
+                gap: 1rem;
+            }
+
+            header {
+                min-height: 60px;
+                padding: max(0.75rem, env(safe-area-inset-top)) 1rem 0.75rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--white);
+            z-index: 999;
+            padding: max(2rem, calc(2rem + env(safe-area-inset-top))) 1.5rem 2rem;
+            overflow-y: auto;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu-close {
+            align-self: flex-end;
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: var(--text);
+            margin-bottom: 2rem;
+            padding: 0;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            display: block;
+        }
+
+        .mobile-menu a:active {
+            color: var(--primary);
+        }
+
+        /* ===== PAGE STRUCTURE ===== */
+        main {
+            margin-top: 70px;
+        }
+
+        section {
+            padding: 4rem clamp(1rem, 4vw, 2rem);
+        }
+
+        @media (max-width: 767px) {
+            section {
+                padding: 3rem 1.25rem;
+            }
+
+            main {
+                margin-top: 60px;
+            }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #6B1C1C 0%, #2C2C2C 100%);
+            color: var(--white);
+            text-align: center;
+            padding: clamp(4rem, 12vh, 8rem) clamp(1rem, 4vw, 2rem);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 900;
+            margin: 0;
+            max-width: 600px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            max-width: 600px;
+            color: #E8DCC8;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-primary:hover, .btn-primary:focus-visible {
+            background: #C49560;
+            outline: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover, .btn-secondary:focus-visible {
+            background: var(--white);
+            color: var(--primary);
+            outline: none;
+        }
+
+        /* ===== ADVANTAGES ===== */
+        .advantages {
+            background: var(--bg);
+        }
+
+        .advantages-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .advantage-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .advantage-card h3 {
+            font-size: 1.25rem;
+            margin: 1rem 0 0.75rem;
+            color: var(--text);
+        }
+
+        .advantage-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .advantage-card {
+                transition: none;
+            }
+        }
+
+        /* ===== CATALOG ===== */
+        .catalog {
+            background: var(--bg);
+        }
+
+        .catalog-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--white);
+            border: 2px solid var(--text);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+
+        .filter-btn:hover, .filter-btn:focus-visible {
+            border-color: var(--primary);
+            color: var(--primary);
+            outline: none;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInSlide 0.4s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.05s; }
+        .product-card:nth-child(2) { animation-delay: 0.1s; }
+        .product-card:nth-child(3) { animation-delay: 0.15s; }
+        .product-card:nth-child(4) { animation-delay: 0.2s; }
+        .product-card:nth-child(5) { animation-delay: 0.25s; }
+        .product-card:nth-child(6) { animation-delay: 0.3s; }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8dcc8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary);
+            font-weight: 300;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0.5rem 0;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.75rem 0;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .btn-cart {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+            min-height: 44px;
+        }
+
+        .btn-cart:hover, .btn-cart:focus-visible {
+            background: #6B0000;
+            outline: none;
+        }
+
+        @media (max-width: 767px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== OFFERS ===== */
+        .offers {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .offers-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.2s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .offer-card h3 {
+            font-size: 1.25rem;
+            margin-top: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .offer-card p {
+            margin: 0.75rem 0 0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--bg);
+        }
+
+        .about-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--light-text);
+            line-height: 1.7;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .stat-label {
+            color: var(--light-text);
+            margin: 0.5rem 0 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 767px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews {
+            background: var(--bg);
+        }
+
+        .reviews-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .review-stars {
+            color: #FFB81C;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--light-text);
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* ===== CONTACTS ===== */
+        .contacts {
+            background: var(--bg);
+        }
+
+        .contacts-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-label {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-value {
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .contact-value a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-value a:hover, .contact-value a:focus-visible {
+            text-decoration: underline;
+            outline: none;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.2s;
+            font-size: 1.25rem;
+        }
+
+        .socials a:hover, .socials a:focus-visible {
+            background: #6B0000;
+            outline: none;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 3rem clamp(1rem, 4vw, 2rem);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1rem;
+            margin: 0 0 1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #D4C4B0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover, .footer-section a:focus-visible {
+            color: var(--accent);
+            outline: none;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #B0A89F;
+        }
+
+        @media (max-width: 767px) {
+            footer {
+                padding: 2rem 1.25rem;
+            }
+
+            .footer-content {
+                gap: 1.5rem;
+            }
+        }
+
+        /* ===== MODALS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--overlay);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+            padding: 2rem;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+            max-height: 90dvh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .modal-close:hover, .modal-close:focus-visible {
+            color: var(--primary);
+            outline: none;
+        }
+
+        .modal h2 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin: 0 0 1.5rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-direction: column;
+        }
+
+        /* ===== CART SIDEBAR ===== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100dvh;
+            background: var(--white);
+            box-shadow: -2px 0 12px rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease-out;
+            padding-top: max(0, env(safe-area-inset-top));
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .cart-close:hover, .cart-close:focus-visible {
+            color: var(--primary);
+            outline: none;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 0.75rem;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--text);
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover, .qty-btn:focus-visible {
+            background: var(--bg);
+            outline: none;
+        }
+
+        .qty-display {
+            width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #B0A89F;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+            margin-left: 1rem;
+        }
+
+        .cart-item-remove:hover, .cart-item-remove:focus-visible {
+            color: var(--primary);
+            outline: none;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 2rem;
+            color: var(--light-text);
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .cart-total-price {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .cart-footer button {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+            min-height: 44px;
+            margin-bottom: 0.75rem;
+        }
+
+        .cart-footer .btn-checkout {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .cart-footer .btn-checkout:hover, .cart-footer .btn-checkout:focus-visible {
+            background: #6B0000;
+            outline: none;
+        }
+
+        .cart-footer .btn-continue {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .cart-footer .btn-continue:hover, .cart-footer .btn-continue:focus-visible {
+            background: var(--white);
+            outline: none;
+        }
+
+        @media (max-width: 767px) {
+            .cart-sidebar {
+                max-width: 100%;
+            }
+        }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1200;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 400px;
+            padding: max(0, env(safe-area-inset-top)) 1rem 0 1rem;
+        }
+
+        .toast {
+            background: var(--success);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            animation: slideInRight 0.3s ease-out, slideOutRight 0.3s ease-out 2.7s forwards;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            max-width: 100%;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+        }
+
+        .toast-icon {
+            flex-shrink: 0;
+            font-size: 1.25rem;
+        }
+
+        /* ===== SUCCESS MESSAGE ===== */
+        .success-message {
+            background: #E8F5E9;
+            border: 1px solid #4CAF50;
+            color: var(--success);
+            padding: 1.5rem;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo">МЯСОДЕЛЪ</a>
+        <nav class="header-nav">
+            <a href="#catalog">Каталог</a>
+            <a href="#offers">Акции</a>
+            <a href="#about">О нас</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="header-contact">
+            <a href="tel:+78001234567" class="header-phone">8 (800) 123-45-67</a>
+            <button class="btn-callback" aria-label="Заказать звонок">Заказать звонок</button>
+            <div class="cart-icon" aria-label="Корзина" role="button" tabindex="0">
+                🛒
+                <div class="cart-badge">0</div>
+            </div>
+        </div>
+        <button class="burger-menu" aria-label="Меню" aria-expanded="false">☰</button>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" aria-label="Закрыть меню">✕</button>
+        <a href="#catalog">Каталог</a>
+        <a href="#offers">Акции</a>
+        <a href="#about">О нас</a>
+        <a href="#contacts">Контакты</a>
+        <a href="tel:+78001234567">Позвонить: 8 (800) 123-45-67</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="hero">
+            <h1>Свежее мясо от проверенных фермеров</h1>
+            <p>Доставляем охлаждённое мясо напрямую с ферм — без заморозки и посредников</p>
+            <div class="hero-buttons">
+                <a href="#catalog" class="btn-primary">Перейти в каталог</a>
+                <a href="#offers" class="btn-secondary">Узнать о доставке</a>
+            </div>
+        </section>
+
+        <!-- ADVANTAGES -->
+        <section class="advantages" id="advantages">
+            <h2 class="advantages-title">Почему выбирают МЯСОДЕЛЪ</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <span class="icon">🥩</span>
+                    <h3>Охлаждённое, не замороженное</h3>
+                    <p>Сохраняет все полезные свойства и натуральный вкус</p>
+                </div>
+                <div class="advantage-card">
+                    <span class="icon">🚚</span>
+                    <h3>Доставка за 2 часа по городу</h3>
+                    <p>Доставляем быстро и аккуратно в правильных условиях</p>
+                </div>
+                <div class="advantage-card">
+                    <span class="icon">✅</span>
+                    <h3>Сертификаты качества</h3>
+                    <p>Вся продукция проверена ветеринарным специалистом</p>
+                </div>
+                <div class="advantage-card">
+                    <span class="icon">💰</span>
+                    <h3>Честные цены</h3>
+                    <p>Прямая работа с фермами без переплат на посредников</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATALOG -->
+        <section class="catalog" id="catalog">
+            <h2 class="catalog-title">Каталог товаров</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="свинина">Свинина</button>
+                <button class="filter-btn" data-filter="говядина">Говядина</button>
+                <button class="filter-btn" data-filter="птица">Птица</button>
+                <button class="filter-btn" data-filter="баранина">Баранина</button>
+                <button class="filter-btn" data-filter="наборы">Наборы</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- OFFERS -->
+        <section class="offers" id="offers">
+            <h2 class="offers-title">Спецпредложения</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <h3>Скидка 20% на все стейки</h3>
+                    <p>До конца недели на говядину мраморную и стейки действует специальное предложение. Отличный момент покупить премиум мясо по акционной цене.</p>
+                </div>
+                <div class="offer-card">
+                    <h3>Набор специй в подарок</h3>
+                    <p>При заказе от 3000 ₽ получите авторский набор специй для маринада. Профессиональная подборка для идеального мяса.</p>
+                </div>
+                <div class="offer-card">
+                    <h3>Бесплатная доставка</h3>
+                    <p>При заказе от 2000 ₽ доставка по городу абсолютно бесплатна. Условие действует ежедневно с 8:00 до 22:00.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <h2 class="about-title">О компании</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Мы работаем напрямую с фермерскими хозяйствами Татарстана и Башкортостана. Каждую партию мяса проверяет наш ветеринарный специалист.</p>
+                    <p>МЯСОДЕЛЪ — это надёжный партнёр для вашего стола. Мы доставляем только свежее, охлаждённое мясо без заморозки и посредников.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <p class="stat-number">5</p>
+                        <p class="stat-label">лет на рынке</p>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-number">12 000+</p>
+                        <p class="stat-label">довольных клиентов</p>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-number">50+</p>
+                        <p class="stat-label">видов продукции</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="reviews" id="reviews">
+            <h2 class="reviews-title">Отзывы клиентов</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Заказываю мясо уже полгода — всегда свежее, доставка вовремя. Спасибо за качество и надёжность!»</p>
+                    <p class="review-author">Елена Смирнова</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Отличный выбор, понятные цены. Наборы для шашлыка — просто огонь! Рекомендую всем друзьям.»</p>
+                    <p class="review-author">Иван Петров</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Наконец-то нашла место, где продают настоящее охлаждённое мясо. Качество и вкус на высоте!»</p>
+                    <p class="review-author">Мария Васильева</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTS -->
+        <section class="contacts" id="contacts">
+            <h2 class="contacts-title">Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-item">
+                    <div class="contact-label">Адрес</div>
+                    <div class="contact-value">г. Казань, ул. Баумана, д. 42</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Телефон</div>
+                    <div class="contact-value">
+                        <a href="tel:+78001234567">8 (800) 123-45-67</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">
+                        <a href="mailto:info@myasodel.ru">info@myasodel.ru</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Режим работы</div>
+                    <div class="contact-value">Ежедневно 8:00 – 22:00</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Мессенджеры</div>
+                    <div class="socials">
+                        <a href="https://t.me/myasodel" target="_blank" rel="noopener noreferrer" aria-label="Telegram">📱</a>
+                        <a href="https://wa.me/79991234567" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">💬</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>О компании</h4>
+                <p style="margin: 0; color: #D4C4B0; font-size: 0.9rem;">Прямая доставка охлаждённого мяса от фермеров Татарстана и Башкортостана.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#offers">Акции</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                    <li><a href="mailto:info@myasodel.ru">info@myasodel.ru</a></li>
+                    <li><a href="https://t.me/myasodel" target="_blank">Telegram</a></li>
+                    <li><a href="https://wa.me/79991234567" target="_blank">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 МЯСОДЕЛЪ. Все права защищены.
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="cart-close" aria-label="Закрыть корзину">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Корзина пуста. Перейдите в каталог.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                Итого:
+                <span class="cart-total-price" id="cartTotal">0 ₽</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn" style="display: none;">Оформить заказ</button>
+            <button class="btn-continue">Продолжить покупки</button>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal" id="callbackModal">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Закрыть">✕</button>
+            <h2>Заказать звонок</h2>
+            <form id="callbackForm">
+                <div class="form-group">
+                    <label for="callbackPhone">Телефон *</label>
+                    <input type="tel" id="callbackPhone" name="phone" required placeholder="+7 (999) 999-99-99">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 0.75rem; border-radius: 6px; border: none; cursor: pointer;">Заказать звонок</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Закрыть">✕</button>
+            <h2>Оформление заказа</h2>
+            <div id="successMessage"></div>
+            <form id="checkoutForm" style="display: none;">
+                <div class="form-group">
+                    <label for="orderName">Имя *</label>
+                    <input type="text" id="orderName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderPhone">Телефон *</label>
+                    <input type="tel" id="orderPhone" name="phone" required placeholder="+7 (999) 999-99-99">
+                </div>
+                <div class="form-group">
+                    <label for="orderAddress">Адрес доставки *</label>
+                    <input type="text" id="orderAddress" name="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderComment">Комментарий</label>
+                    <textarea id="orderComment" name="comment"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 0.75rem; border-radius: 6px; border: none; cursor: pointer;">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ===== DATA =====
+        const products = [
+            {
+                id: 1,
+                name: 'Свинина мясная',
+                price: 420,
+                category: 'свинина',
+                badge: 'Хит продаж',
+                description: 'Шея, корейка, лопатка. Охлаждённая, от проверенного поставщика. Идеально для шашлыка и запекания.',
+                icon: '🥓'
+            },
+            {
+                id: 2,
+                name: 'Говядина мраморная',
+                price: 890,
+                category: 'говядина',
+                badge: 'Премиум',
+                description: 'Мраморная говядина зернового откорма. Стейки Рибай, Ти-бон, Филе-миньон. Премиум качество.',
+                icon: '🥩'
+            },
+            {
+                id: 3,
+                name: 'Курица цельная',
+                price: 280,
+                category: 'птица',
+                badge: 'Акция',
+                description: 'Цыплёнок мясного типа, возраст 40 дней. Охлаждённая, без антибиотиков.',
+                icon: '🍗'
+            },
+            {
+                id: 4,
+                name: 'Баранина',
+                price: 650,
+                category: 'баранина',
+                badge: '',
+                description: 'Молодая баранина, тушка или полутушка. Нежная, без специфического запаха.',
+                icon: '🐑'
+            },
+            {
+                id: 5,
+                name: 'Набор для шашлыка «Дачный»',
+                price: 550,
+                category: 'наборы',
+                badge: 'Выгодно',
+                description: 'Свинина шея + фирменный маринад + специи. Расчёт на 4 персоны.',
+                icon: '📦'
+            },
+            {
+                id: 6,
+                name: 'Колбасы домашние',
+                price: 720,
+                category: 'наборы',
+                badge: 'Новинка',
+                description: 'Варёные колбасы по домашнему рецепту. Без сои, консервантов и усилителей вкуса.',
+                icon: '🌭'
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // ===== CART STATE =====
+        function updateCart() {
+            const cartBadge = document.querySelector('.cart-badge');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartBadge.textContent = totalQty;
+            renderCart();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCart();
+            showToast('✓ Товар добавлен в корзину');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        function renderCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="cart-empty">Корзина пуста. Перейдите в каталог.</div>';
+                cartTotal.textContent = '0 ₽';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            cartItemsDiv.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price} ₽/кг</div>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" aria-label="Уменьшить количество" data-action="decrease" data-id="${item.id}">−</button>
+                                <span class="qty-display">${item.qty} кг</span>
+                                <button class="qty-btn" aria-label="Увеличить количество" data-action="increase" data-id="${item.id}">+</button>
+                            </div>
+                        </div>
+                        <button class="cart-item-remove" aria-label="Удалить" data-action="remove" data-id="${item.id}">✕</button>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotal.textContent = `${total.toLocaleString('ru-RU')} ₽`;
+            checkoutBtn.style.display = 'block';
+
+            // Cart item button listeners
+            cartItemsDiv.querySelectorAll('[data-action]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const action = e.target.dataset.action;
+                    if (action === 'increase') updateQty(id, 1);
+                    else if (action === 'decrease') updateQty(id, -1);
+                    else if (action === 'remove') removeFromCart(id);
+                });
+            });
+        }
+
+        // ===== PRODUCTS GRID =====
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productsGrid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card">
+                    <div class="product-image">${product.icon}</div>
+                    <div class="product-body">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">${product.price} ₽/кг</div>
+                        <p class="product-description">${product.description}</p>
+                        <button class="btn-cart" data-product-id="${product.id}">В корзину</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Product button listeners
+            grid.querySelectorAll('.btn-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.productId);
+                    addToCart(id);
+                });
+            });
+        }
+
+        // ===== FILTERS =====
+        function initFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderProducts(currentFilter);
+                });
+            });
+        }
+
+        // ===== MODALS =====
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function initModals() {
+            // Callback modal
+            document.querySelector('.btn-callback').addEventListener('click', () => {
+                openModal('callbackModal');
+            });
+
+            document.getElementById('callbackForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                closeModal('callbackModal');
+                showToast('✓ Спасибо! Мы перезвоним вам в течение 15 минут.', 'success');
+                document.getElementById('callbackForm').reset();
+            });
+
+            // Checkout modal
+            document.getElementById('checkoutBtn').addEventListener('click', () => {
+                openModal('checkoutModal');
+            });
+
+            document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const successDiv = document.getElementById('successMessage');
+                successDiv.innerHTML = '<div class="success-message">✓ Спасибо! Ваш заказ принят. Мы свяжемся с вами в ближайшее время.</div>';
+                document.getElementById('checkoutForm').style.display = 'none';
+                setTimeout(() => {
+                    closeModal('checkoutModal');
+                    cart = [];
+                    updateCart();
+                    successDiv.innerHTML = '';
+                    document.getElementById('checkoutForm').style.display = 'block';
+                    document.getElementById('checkoutForm').reset();
+                }, 2000);
+            });
+
+            // Close buttons
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.currentTarget.closest('.modal').classList.remove('active');
+                });
+            });
+
+            // Click outside modal
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        // ===== CART SIDEBAR =====
+        function initCartSidebar() {
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartClose = cartSidebar.querySelector('.cart-close');
+            const continueBtnCart = cartSidebar.querySelector('.btn-continue');
+
+            cartIcon.addEventListener('click', () => {
+                cartSidebar.classList.add('active');
+            });
+
+            cartClose.addEventListener('click', () => {
+                cartSidebar.classList.remove('active');
+            });
+
+            continueBtnCart.addEventListener('click', () => {
+                cartSidebar.classList.remove('active');
+            });
+
+            // Close on click outside
+            cartSidebar.addEventListener('click', (e) => {
+                if (e.target === cartSidebar) {
+                    cartSidebar.classList.remove('active');
+                }
+            });
+        }
+
+        // ===== MOBILE MENU =====
+        function initMobileMenu() {
+            const burgerBtn = document.querySelector('.burger-menu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuClose = mobileMenu.querySelector('.mobile-menu-close');
+
+            burgerBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+            });
+
+            menuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // ===== TOAST ===== 
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span class="toast-icon">${type === 'success' ? '✓' : 'ℹ'}</span>${message}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ===== SMOOTH SCROLL =====
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(link.getAttribute('href'));
+                    if (target) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPos = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+                        window.scrollTo({ top: targetPos, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // ===== INTERSECTION OBSERVER FOR SCROLL ANIMATIONS =====
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.advantage-card, .review-card, .contact-item').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // ===== INIT =====
+        (function init() {
+            renderProducts();
+            initFilters();
+            initModals();
+            initCartSidebar();
+            initMobileMenu();
+            initSmoothScroll();
+            initScrollAnimations();
+            updateCart();
+        })();
+    </script>
+<script>/* deck-guard: ровно один слайд виден; чиним CSS-конфликт show/hide */(function(){function g(){try{var s=document.querySelectorAll('.slide');if(s.length<2)return;var v=[].filter.call(s,function(e){return getComputedStyle(e).display!=='none'});if(v.length<2)return;if(s[1].offsetTop>s[0].offsetTop+4){var st=document.createElement('style');st.textContent='.slide:not(.active){display:none!important}';document.head.appendChild(st);if(!document.querySelector('.slide.active'))s[0].classList.add('active');}}catch(e){}}if(document.readyState==='loading')addEventListener('DOMContentLoaded',g);else g();})();</script></body>
+</html>
